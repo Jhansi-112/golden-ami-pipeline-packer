@@ -16,6 +16,42 @@
 <p align="center"><img src="docs/animations/00-overview.svg" alt="Animated picture of the whole Golden AMI pipeline" width="100%"></p>
 
 
+## 📑 Contents
+
+- [📌 Overview](#-overview)
+- [✅ What I built](#-what-i-built)
+- [🧰 Tools](#-tools)
+- [🗂️ Repository structure](#-repository-structure)
+- [🗓️ Timeline](#-timeline)
+- [🧭 The 18 steps](#-the-18-steps)
+  - [Step 1 — Create the GitHub repository and a token](#step-1--create-the-github-repository-and-a-token)
+  - [Step 2 — WSL Ubuntu and VS Code](#step-2--wsl-ubuntu-and-vs-code)
+  - [Step 3 — First project folder and first push](#step-3--first-project-folder-and-first-push)
+  - [Step 4 — Install Packer and the AWS CLI](#step-4--install-packer-and-the-aws-cli)
+  - [Step 5 — AWS IAM user and access key](#step-5--aws-iam-user-and-access-key)
+- [🔄 How one `packer build` works](#-how-one-packer-build-works)
+- [🧪 The labs](#-the-labs)
+  - [Step 6 — Lab 1: the first template (first run, 7 Oct)](#step-6--lab-1-the-first-template-first-run-7-oct)
+  - [Step 7 — Lab 1 again with the final names (9 Oct)](#step-7--lab-1-again-with-the-final-names-9-oct)
+  - [Step 8 — Lab 2: nginx, tags and two regions (first run, 8 Oct)](#step-8--lab-2-nginx-tags-and-two-regions-first-run-8-oct)
+  - [Step 9 — Lab 2 again with the final names (9 Oct)](#step-9--lab-2-again-with-the-final-names-9-oct)
+  - [Step 10 — Lab 3: the manifest post-processor (9 Oct)](#step-10--lab-3-the-manifest-post-processor-9-oct)
+- [🏁 The final project (`ami-Creation/`)](#-the-final-project-ami-creation)
+  - [Step 11 — One template, two variable files](#step-11--one-template-two-variable-files)
+  - [Step 12 — SSH hardening inside the AMI](#step-12--ssh-hardening-inside-the-ami)
+  - [Step 13 — Build the Dev AMI](#step-13--build-the-dev-ami)
+  - [Step 14 — Test the Dev AMI on a real server](#step-14--test-the-dev-ami-on-a-real-server)
+  - [Step 15 — Build the QA AMI](#step-15--build-the-qa-ami)
+  - [Step 16 — Clean up AWS](#step-16--clean-up-aws)
+  - [Step 17 — Push the final project to GitHub](#step-17--push-the-final-project-to-github)
+  - [Step 18 — Track the work in Jira](#step-18--track-the-work-in-jira)
+- [⏭️ Next: GitHub Actions (planned, MDP-25)](#-next-github-actions-planned-mdp-25)
+- [🧯 Errors and fixes](#-errors-and-fixes)
+- [🔐 Security notes](#-security-notes)
+- [🎓 What I learned](#-what-i-learned)
+- [▶️ Run it yourself](#-run-it-yourself)
+- [👩‍💻 Author](#-author)
+
 ## 📌 Overview
 
 A **Golden AMI** is a ready-made server image. It already has the updates, the software and the security settings you want. When you need a server, you launch it from the image. Every server starts the same way.
@@ -105,14 +141,15 @@ The dates come from the AMI names. Packer puts a Unix timestamp in each name, so
 >
 > **✅ What you should see:** The empty repo page with its URL, and a token form with only the `repo` box ticked. The token value is not shown in any screenshot.
 
-1. GitHub → **New repository** → name `golden-ami-pipeline-packer` → Create.
-2. GitHub → **Settings → Developer settings → Personal access tokens (classic)** → generate a token. Scope: **repo**. Expiry: 30 days.
-3. Keep the token private. Use it as the password when `git push` asks.
+<details>
+<summary><b>📸 Screenshots (2) — click to open</b></summary>
+<br>
 
 <p align="center"><img src="docs/images/01-github-new-repo.jpg" alt="New repository on GitHub" width="820"><br><sub><i>New repository on GitHub</i></sub></p>
 
 <p align="center"><img src="docs/images/01-github-token-form.jpg" alt="Token form: note, 30 days, repo scope (the token value is never shown)" width="820"><br><sub><i>Token form: note, 30 days, repo scope (the token value is never shown)</i></sub></p>
 
+</details>
 
 ### Step 2 — WSL Ubuntu and VS Code
 
@@ -132,8 +169,13 @@ The dates come from the AMI names. Packer puts a Unix timestamp in each name, so
 >
 > **✅ What you should see:** VS Code with **WSL: Ubuntu** in the bottom-left corner and a terminal prompt like `name@DESKTOP-...:~$`.
 
+<details>
+<summary><b>📸 Screenshots (1) — click to open</b></summary>
+<br>
+
 <p align="center"><img src="docs/images/02-vscode-wsl-get-started.jpg" alt="VS Code connected to WSL Ubuntu" width="820"><br><sub><i>VS Code connected to WSL Ubuntu</i></sub></p>
 
+</details>
 
 ### Step 3 — First project folder and first push
 
@@ -157,10 +199,15 @@ The dates come from the AMI names. Packer puts a Unix timestamp in each name, so
 >
 > **✅ What you should see:** The push output ends with `main -> main`, and GitHub shows the README and the first commit.
 
+<details>
+<summary><b>📸 Screenshots (2) — click to open</b></summary>
+<br>
+
 <p align="center"><img src="docs/images/03-first-push-terminal.jpg" alt="git push from the WSL terminal" width="820"><br><sub><i>git push from the WSL terminal</i></sub></p>
 
 <p align="center"><img src="docs/images/03-github-repo-first-commit.jpg" alt="The first commit on GitHub" width="820"><br><sub><i>The first commit on GitHub</i></sub></p>
 
+</details>
 
 ### Step 4 — Install Packer and the AWS CLI
 
@@ -186,10 +233,15 @@ The dates come from the AMI names. Packer puts a Unix timestamp in each name, so
 >
 > **✅ What you should see:** The version lines for both tools. Also install the **HashiCorp HCL** extension in VS Code. It colours the Packer files and helps spot mistakes.
 
+<details>
+<summary><b>📸 Screenshots (2) — click to open</b></summary>
+<br>
+
 <p align="center"><img src="docs/images/04-packer-version.jpg" alt="Packer v1.16.1 installed" width="820"><br><sub><i>Packer v1.16.1 installed</i></sub></p>
 
 <p align="center"><img src="docs/images/04-awscli-install-hcl-extension.jpg" alt="AWS CLI installed and the HCL extension in VS Code" width="820"><br><sub><i>AWS CLI installed and the HCL extension in VS Code</i></sub></p>
 
+</details>
 
 ### Step 5 — AWS IAM user and access key
 
@@ -217,6 +269,10 @@ The dates come from the AMI names. Packer puts a Unix timestamp in each name, so
 >
 > AdministratorAccess is fine for a short practice lab. For real work, give the user only the permissions Packer needs, and delete the key when you finish.
 
+<details>
+<summary><b>📸 Screenshots (6) — click to open</b></summary>
+<br>
+
 <p align="center"><img src="docs/images/05-iam-create-user-name.jpg" alt="Create user: packer-user" width="820"><br><sub><i>Create user: packer-user</i></sub></p>
 
 <p align="center"><img src="docs/images/05-iam-attach-policies.jpg" alt="Attach policies directly" width="820"><br><sub><i>Attach policies directly</i></sub></p>
@@ -229,6 +285,7 @@ The dates come from the AMI names. Packer puts a Unix timestamp in each name, so
 
 <p align="center"><img src="docs/images/05-iam-access-key-created.jpg" alt="Access key created (values are not shown)" width="820"><br><sub><i>Access key created (values are not shown)</i></sub></p>
 
+</details>
 
 ---
 
@@ -329,6 +386,10 @@ crash.log
 
 **Result of the first run:** AMI `ami-013d16609bccb175a`, build time **5 min 8 s**, temporary server `i-0d83935752d58022b`. Commit `36d6b4e` was pushed (`bdb5683..36d6b4e`).
 
+<details>
+<summary><b>📸 Screenshots (10) — click to open</b></summary>
+<br>
+
 <p align="center"><img src="docs/images/06-lab1-mkdir-ls.jpg" alt="Lab 1 folder and files" width="820"><br><sub><i>Lab 1 folder and files</i></sub></p>
 
 <p align="center"><img src="docs/images/06-lab1-gitignore.jpg" alt=".gitignore" width="820"><br><sub><i>.gitignore</i></sub></p>
@@ -349,6 +410,7 @@ crash.log
 
 <p align="center"><img src="docs/images/06-lab1-commit-push.jpg" alt="Commit and push" width="820"><br><sub><i>Commit and push</i></sub></p>
 
+</details>
 
 ### Step 7 — Lab 1 again with the final names (9 Oct)
 
@@ -370,6 +432,10 @@ I renamed the folder to `packer_templates` and the AMI name to `golden-ubuntu-aw
 > **✅ What you should see:** A new AMI, then a clean account, and 9 commits on GitHub.
 
 **Result:** AMI `ami-0a88248ca893d1b95`, build time **5 min 28 s**, temporary server `i-0bb8496098d8b4d6a`, snapshot `snap-084a84922ff308625`. Commit `e203bf6` — *Lab 1: Use golden-ubuntu-aws as the AMI name* (`b717ba4..e203bf6`). GitHub then showed 9 commits.
+
+<details>
+<summary><b>📸 Screenshots (12) — click to open</b></summary>
+<br>
 
 <p align="center"><img src="docs/images/07-lab1b-init-validate-build.jpg" alt="init, validate and build in one terminal" width="820"><br><sub><i>init, validate and build in one terminal</i></sub></p>
 
@@ -395,6 +461,7 @@ I renamed the folder to `packer_templates` and the AMI name to `golden-ubuntu-aw
 
 <p align="center"><img src="docs/images/07-lab1b-github-9-commits.jpg" alt="GitHub shows 9 commits" width="820"><br><sub><i>GitHub shows 9 commits</i></sub></p>
 
+</details>
 
 ### Step 8 — Lab 2: nginx, tags and two regions (first run, 8 Oct)
 
@@ -453,6 +520,10 @@ Lab 2 adds these lines to the Lab 1 template:
 
 Commit `ca74f4f` (`36d6b4e..ca74f4f`).
 
+<details>
+<summary><b>📸 Screenshots (12) — click to open</b></summary>
+<br>
+
 <p align="center"><img src="docs/images/08-lab2a-validate-missing-build-block.jpg" alt="Error: Missing build block" width="820"><br><sub><i>Error: Missing build block</i></sub></p>
 
 <p align="center"><img src="docs/images/08-lab2a-fixed-validate-caller.jpg" alt="Fixed: validate passes, login check" width="820"><br><sub><i>Fixed: validate passes, login check</i></sub></p>
@@ -477,6 +548,7 @@ Commit `ca74f4f` (`36d6b4e..ca74f4f`).
 
 <p align="center"><img src="docs/images/08-lab2a-commit-push.jpg" alt="Commit and push" width="820"><br><sub><i>Commit and push</i></sub></p>
 
+</details>
 
 ### Step 9 — Lab 2 again with the final names (9 Oct)
 
@@ -503,6 +575,10 @@ Commit `ca74f4f` (`36d6b4e..ca74f4f`).
 | Singapore | `ami-0b0271a007e1cfd19` | `snap-0ac3895b69ed8fbd2` |
 
 Commit `b717ba4` — *Lab 2: Add multi-region AMI, tags and shell provisioner (nginx)* (`65cda1b..b717ba4`). GitHub then showed 8 commits.
+
+<details>
+<summary><b>📸 Screenshots (16) — click to open</b></summary>
+<br>
 
 <p align="center"><img src="docs/images/09-lab2b-template-build-start.jpg" alt="Template and build start" width="820"><br><sub><i>Template and build start</i></sub></p>
 
@@ -536,6 +612,7 @@ Commit `b717ba4` — *Lab 2: Add multi-region AMI, tags and shell provisioner (n
 
 <p align="center"><img src="docs/images/09-lab2b-github-8-commits.jpg" alt="GitHub shows 8 commits" width="820"><br><sub><i>GitHub shows 8 commits</i></sub></p>
 
+</details>
 
 ### Step 10 — Lab 3: the manifest post-processor (9 Oct)
 
@@ -576,6 +653,10 @@ Commit `826ceca` — *Lab 3: Add manifest post-processor* (1 file, 50 insertions
 
 > 🔎 In the console the AMI can look like it appears twice in the log. That is the manifest post-processor printing the same artifact again. There is only one AMI per region.
 
+<details>
+<summary><b>📸 Screenshots (15) — click to open</b></summary>
+<br>
+
 <p align="center"><img src="docs/images/10-lab3-setup-validate.jpg" alt="Lab 3 folder and validate" width="820"><br><sub><i>Lab 3 folder and validate</i></sub></p>
 
 <p align="center"><img src="docs/images/10-lab3-tags-manifest-processor.jpg" alt="Template with tags and the manifest post-processor" width="820"><br><sub><i>Template with tags and the manifest post-processor</i></sub></p>
@@ -606,7 +687,7 @@ Commit `826ceca` — *Lab 3: Add manifest post-processor* (1 file, 50 insertions
 
 <p align="center"><img src="docs/images/10-lab3-github-10-commits.jpg" alt="GitHub shows 10 commits" width="820"><br><sub><i>GitHub shows 10 commits</i></sub></p>
 
-
+</details>
 
 ---
 
@@ -717,10 +798,15 @@ build {
 }
 ```
 
+<details>
+<summary><b>📸 Screenshots (2) — click to open</b></summary>
+<br>
+
 <p align="center"><img src="docs/images/11-final-create-files.jpg" alt="The four files in ami-Creation" width="820"><br><sub><i>The four files in ami-Creation</i></sub></p>
 
 <p align="center"><img src="docs/images/11-final-init-fmt-validate.jpg" alt="init, fmt and validate on the final project" width="820"><br><sub><i>init, fmt and validate on the final project</i></sub></p>
 
+</details>
 
 ### Step 12 — SSH hardening inside the AMI
 
@@ -746,8 +832,13 @@ build {
 | `PermitRootLogin` | `no` | Nobody can log in directly as root |
 | `PasswordAuthentication` | `no` | Only key login works, so password guessing fails |
 
+<details>
+<summary><b>📸 Screenshots (1) — click to open</b></summary>
+<br>
+
 <p align="center"><img src="docs/images/12-dev-ssh-hardening-log.jpg" alt="Build log: permitrootlogin no, passwordauthentication no" width="820"><br><sub><i>Build log: permitrootlogin no, passwordauthentication no</i></sub></p>
 
+</details>
 
 ### Step 13 — Build the Dev AMI
 
@@ -770,6 +861,10 @@ build {
 > **✅ What you should see:** A new AMI `dev-golden-packer-ubuntu-aws-...` in EC2 → AMIs, its 8 GiB snapshot, and the builder instance in the Terminated state.
 
 **Result:** builder `i-02b8fca9b80f9a76c`, AMI **`ami-0e2fce75b7a56781f`** named `dev-golden-packer-ubuntu-aws-1791501310`, build time **4 min 34 s**, snapshot `snap-0f73a400052ca9ff0` (8 GiB), tags `Name=GoldenUbuntuImage` and `Created-by=Packer`. Created 9 Oct 2026.
+
+<details>
+<summary><b>📸 Screenshots (12) — click to open</b></summary>
+<br>
 
 <p align="center"><img src="docs/images/12-dev-build-start.jpg" alt="Dev build starts" width="820"><br><sub><i>Dev build starts</i></sub></p>
 
@@ -795,6 +890,7 @@ build {
 
 <p align="center"><img src="docs/images/12-dev-manifest.jpg" alt="packer-manifest.json (Dev)" width="820"><br><sub><i>packer-manifest.json (Dev)</i></sub></p>
 
+</details>
 
 ### Step 14 — Test the Dev AMI on a real server
 
@@ -818,6 +914,10 @@ build {
 
 **Result:** server `i-016de90af690caa44`, Ubuntu 22.04.5 LTS, `permitrootlogin no`, `passwordauthentication no`, `nginx/1.18.0`. The hardening and nginx are **inside the AMI**.
 
+<details>
+<summary><b>📸 Screenshots (5) — click to open</b></summary>
+<br>
+
 <p align="center"><img src="docs/images/13-instance-ami-id.jpg" alt="Launched from the Dev AMI" width="820"><br><sub><i>Launched from the Dev AMI</i></sub></p>
 
 <p align="center"><img src="docs/images/13-test-instance-running.jpg" alt="Test server running" width="820"><br><sub><i>Test server running</i></sub></p>
@@ -828,6 +928,7 @@ build {
 
 <p align="center"><img src="docs/images/13-hardening-proof.jpg" alt="Proof: hardening and nginx" width="820"><br><sub><i>Proof: hardening and nginx</i></sub></p>
 
+</details>
 
 ### Step 15 — Build the QA AMI
 
@@ -848,6 +949,10 @@ build {
 
 Same template, other variable file. **Result:** builder `i-07aafce99b51b4421`, AMI **`ami-03d760f4927a1826a`** named `qa-golden-packer-ubuntu-aws-1791505229`, build time **4 min 39 s**, snapshot `snap-0d6593fa2cbc929d3`. The manifest now shows both builds, Dev and QA.
 
+<details>
+<summary><b>📸 Screenshots (9) — click to open</b></summary>
+<br>
+
 <p align="center"><img src="docs/images/14-qa-validate-build-start.jpg" alt="Validate and QA build start" width="820"><br><sub><i>Validate and QA build start</i></sub></p>
 
 <p align="center"><img src="docs/images/14-qa-instance-running.jpg" alt="QA builder running" width="820"><br><sub><i>QA builder running</i></sub></p>
@@ -866,6 +971,7 @@ Same template, other variable file. **Result:** builder `i-07aafce99b51b4421`, A
 
 <p align="center"><img src="docs/images/14-manifest-dev-and-qa.jpg" alt="Manifest with Dev and QA" width="820"><br><sub><i>Manifest with Dev and QA</i></sub></p>
 
+</details>
 
 ### Step 16 — Clean up AWS
 
@@ -886,12 +992,17 @@ Same template, other variable file. **Result:** builder `i-07aafce99b51b4421`, A
 
 Instances now Terminated: `i-025d510a04dfd2578`, `i-016de90af690caa44`, `i-07aafce99b51b4421`.
 
+<details>
+<summary><b>📸 Screenshots (3) — click to open</b></summary>
+<br>
+
 <p align="center"><img src="docs/images/13-dev-ami-deregister.jpg" alt="Deregister the Dev AMI with its snapshot" width="820"><br><sub><i>Deregister the Dev AMI with its snapshot</i></sub></p>
 
 <p align="center"><img src="docs/images/15-qa-deregister.jpg" alt="Deregister the QA AMI with its snapshot" width="820"><br><sub><i>Deregister the QA AMI with its snapshot</i></sub></p>
 
 <p align="center"><img src="docs/images/15-instances-terminated.jpg" alt="All instances Terminated" width="820"><br><sub><i>All instances Terminated</i></sub></p>
 
+</details>
 
 ### Step 17 — Push the final project to GitHub
 
@@ -914,12 +1025,17 @@ Instances now Terminated: `i-025d510a04dfd2578`, `i-016de90af690caa44`, `i-07aaf
 
 Commit **`8470800`** — 4 files, 75 insertions. Push: `826ceca..8470800  main -> main`.
 
+<details>
+<summary><b>📸 Screenshots (3) — click to open</b></summary>
+<br>
+
 <p align="center"><img src="docs/images/16-git-status-untracked.jpg" alt="git status: only ami-Creation is new" width="820"><br><sub><i>git status: only ami-Creation is new</i></sub></p>
 
 <p align="center"><img src="docs/images/16-git-add.jpg" alt="git add" width="820"><br><sub><i>git add</i></sub></p>
 
 <p align="center"><img src="docs/images/16-commit-push.jpg" alt="Commit and push" width="820"><br><sub><i>Commit and push</i></sub></p>
 
+</details>
 
 ### Step 18 — Track the work in Jira
 
@@ -946,12 +1062,17 @@ I used Jira to plan and report each part. Epic **MDP-9** *Golden AMI pipeline wi
 
 > 📝 My Jira comments say "Work done: 9 Oct 2026" for every task. The setup and the first runs of Lab 1 and Lab 2 were on 7–8 Oct, as the timeline above shows.
 
+<details>
+<summary><b>📸 Screenshots (3) — click to open</b></summary>
+<br>
+
 <p align="center"><img src="docs/images/17-jira-epic.jpg" alt="Epic MDP-9" width="820"><br><sub><i>Epic MDP-9</i></sub></p>
 
 <p align="center"><img src="docs/images/17-jira-children-done.jpg" alt="Child tasks Done" width="820"><br><sub><i>Child tasks Done</i></sub></p>
 
 <p align="center"><img src="docs/images/17-jira-mdp25-todo.jpg" alt="MDP-25 still To Do" width="820"><br><sub><i>MDP-25 still To Do</i></sub></p>
 
+</details>
 
 ---
 
