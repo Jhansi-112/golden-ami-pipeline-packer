@@ -68,19 +68,18 @@ golden-ami-pipeline-packer/
 
 ## 🗓️ Timeline
 
-The times come from the AMI names. Packer puts a Unix timestamp in each name, so the time is the real build time (IST).
+The dates come from the AMI names. Packer puts a Unix timestamp in each name, so the date is the real build date.
 
-| When (IST) | What | AMI name |
+| Date | What | AMI name |
 |---|---|---|
-| 7 Oct 2026, 23:56 | Lab 1, first run | `packer-ubuntu-aws-1791397580` |
-| 8 Oct 2026, 01:07 | Lab 2, first run (nginx, 2 regions) | `packer-ubuntu-nginx-1791401822` |
-| 9 Oct 2026, 00:14 | Lab 2, re-run with final names | `golden-ubuntu-aws-1791485036` |
-| 9 Oct 2026, 00:57 | Lab 1, re-run with final names | `golden-ubuntu-aws-1791487646` |
-| 9 Oct 2026, 01:35 | Lab 3 (manifest) | `golden-ubuntu-aws-1791489910` |
-| 9 Oct 2026, 04:45 | Final project: **Dev** AMI | `dev-golden-packer-ubuntu-aws-1791501310` |
-| 9 Oct 2026, 05:50 | Final project: **QA** AMI | `qa-golden-packer-ubuntu-aws-1791505229` |
+| 7 Oct 2026 | Lab 1, first run | `packer-ubuntu-aws-1791397580` |
+| 8 Oct 2026 | Lab 2, first run (nginx, 2 regions) | `packer-ubuntu-nginx-1791401822` |
+| 9 Oct 2026 | Lab 2, re-run with final names | `golden-ubuntu-aws-1791485036` |
+| 9 Oct 2026 | Lab 1, re-run with final names | `golden-ubuntu-aws-1791487646` |
+| 9 Oct 2026 | Lab 3 (manifest) | `golden-ubuntu-aws-1791489910` |
+| 9 Oct 2026 | Final project: **Dev** AMI | `dev-golden-packer-ubuntu-aws-1791501310` |
+| 9 Oct 2026 | Final project: **QA** AMI | `qa-golden-packer-ubuntu-aws-1791505229` |
 
-> 📝 The time on a screenshot is when I took the screenshot. It can be later than the build. Use the table above for the real build time.
 > I ran Lab 1 and Lab 2 twice. The first runs used the names `packer-ubuntu-aws` and `packer-ubuntu-nginx`. I renamed the folders and the AMI name, then re-ran them on 9 Oct. Both runs are shown below.
 
 ---
@@ -91,7 +90,20 @@ The times come from the AMI names. Packer puts a Unix timestamp in each name, so
 
 <p align="center"><img src="docs/animations/01-github-repo.svg" alt="Animated flow: GitHub repo and token" width="100%"></p>
 
-**Why:** the code needs a home. GitHub does not accept your account password for `git push`. It wants a **token**.
+> ### 📝 Notes
+>
+> **🎯 Goal:** Make a home for the code on GitHub and get a token for `git push`.
+>
+> **💡 Purpose:** Code that lives only on my laptop can be lost, and nobody can see it. GitHub keeps it safe and shows it to others. GitHub does not accept the account password for `git push`, so I need a personal access token.
+>
+> **⌨️ Commands, step by step:**
+>
+> 1. **`New repository → name: golden-ami-pipeline-packer`**<br>Make an empty public repo on GitHub.
+> 2. **`Settings → Developer settings → Personal access tokens (classic)`**<br>Open the token page.
+> 3. **`Generate new token → note: terminal → 30 days → tick repo`**<br>The note is just a label. 30 days means the token stops working after that. The `repo` scope lets it push code.
+> 4. **`Copy the token once and keep it private`**<br>GitHub shows it only one time. I use it as the password in Step 3.
+>
+> **✅ What you should see:** The empty repo page with its URL, and a token form with only the `repo` box ticked. The token value is not shown in any screenshot.
 
 1. GitHub → **New repository** → name `golden-ami-pipeline-packer` → Create.
 2. GitHub → **Settings → Developer settings → Personal access tokens (classic)** → generate a token. Scope: **repo**. Expiry: 30 days.
@@ -106,15 +118,19 @@ The times come from the AMI names. Packer puts a Unix timestamp in each name, so
 
 <p align="center"><img src="docs/animations/02-wsl-vscode.svg" alt="Animated flow: WSL and VS Code" width="100%"></p>
 
-**Why:** Packer, the AWS CLI and Git all work best in Linux. WSL gives me Ubuntu inside Windows.
-
-In Windows PowerShell:
-
-```bash
-wsl --install -d Ubuntu
-```
-
-Then in VS Code, install the **WSL** extension and choose **Connect to WSL**. The bottom-left corner shows **WSL: Ubuntu**. Open a terminal with **Terminal → New Terminal**.
+> ### 📝 Notes
+>
+> **🎯 Goal:** Get a real Linux terminal inside VS Code on a Windows laptop.
+>
+> **💡 Purpose:** Packer, the AWS CLI and Git are made for Linux. WSL (Windows Subsystem for Linux) runs Ubuntu inside Windows, so I do not need a second computer.
+>
+> **⌨️ Commands, step by step:**
+>
+> 1. **`wsl --install -d Ubuntu`**<br>Run in Windows PowerShell. It installs Ubuntu 22.04 in WSL. It asks for a Linux username and password the first time.
+> 2. **`Connect to WSL (VS Code, bottom-left green button)`**<br>Opens VS Code inside Ubuntu. The corner then shows **WSL: Ubuntu**.
+> 3. **`Terminal → New Terminal`**<br>Opens a Linux terminal in VS Code. This is where all later commands run.
+>
+> **✅ What you should see:** VS Code with **WSL: Ubuntu** in the bottom-left corner and a terminal prompt like `name@DESKTOP-...:~$`.
 
 <p align="center"><img src="docs/images/02-vscode-wsl-get-started.jpg" alt="VS Code connected to WSL Ubuntu" width="820"><br><sub><i>VS Code connected to WSL Ubuntu</i></sub></p>
 
@@ -123,18 +139,23 @@ Then in VS Code, install the **WSL** extension and choose **Connect to WSL**. Th
 
 <p align="center"><img src="docs/animations/03-first-push.svg" alt="Animated flow: first project and push" width="100%"></p>
 
-**Why:** this proves Git, the token and GitHub all work before I build anything.
-
-```bash
-mkdir ~/golden-ami-pipeline-packer
-cd ~/golden-ami-pipeline-packer
-git init -b main
-# create README.md, then:
-git add README.md
-git commit -m "Initial commit: project README"
-git remote add origin https://github.com/Jhansi-112/golden-ami-pipeline-packer.git
-git push -u origin main
-```
+> ### 📝 Notes
+>
+> **🎯 Goal:** Create the project folder and push the first commit to GitHub.
+>
+> **💡 Purpose:** This proves that Git, the token and GitHub work together before I build anything bigger. If the push fails here, it is easy to fix.
+>
+> **⌨️ Commands, step by step:**
+>
+> 1. **`mkdir ~/golden-ami-pipeline-packer`**<br>Make the project folder in my Linux home.
+> 2. **`cd ~/golden-ami-pipeline-packer`**<br>Go into the folder.
+> 3. **`git init -b main`**<br>Turn the folder into a Git repo. The first branch is named `main`.
+> 4. **`git add README.md`**<br>Pick the README for the next save.
+> 5. **`git commit -m "Initial commit: project README"`**<br>Save a snapshot with a short message.
+> 6. **`git remote add origin https://github.com/Jhansi-112/golden-ami-pipeline-packer.git`**<br>Tell Git where the GitHub repo is. `origin` is the nickname.
+> 7. **`git push -u origin main`**<br>Upload the commit. Git asks for my username and the token as the password. `-u` remembers `origin main` for next time.
+>
+> **✅ What you should see:** The push output ends with `main -> main`, and GitHub shows the README and the first commit.
 
 <p align="center"><img src="docs/images/03-first-push-terminal.jpg" alt="git push from the WSL terminal" width="820"><br><sub><i>git push from the WSL terminal</i></sub></p>
 
@@ -145,16 +166,25 @@ git push -u origin main
 
 <p align="center"><img src="docs/animations/04-install-tools.svg" alt="Animated flow: install tools" width="100%"></p>
 
-**Why:** Packer builds the image. The AWS CLI lets my terminal talk to AWS.
-
-Install Packer (zip from HashiCorp) and the AWS CLI v2 (zip from AWS), then check the versions:
-
-```bash
-packer version      # Packer v1.16.1
-aws --version       # aws-cli/2.37.10
-```
-
-In VS Code I also installed the **HashiCorp HCL** extension. It colours `.pkr.hcl` files and helps find mistakes.
+> ### 📝 Notes
+>
+> **🎯 Goal:** Install Packer and the AWS CLI on Ubuntu, and check both work.
+>
+> **💡 Purpose:** Packer builds the AMI. The AWS CLI lets my terminal talk to my AWS account. I install them from the official zip files so I get the real versions.
+>
+> **⌨️ Commands, step by step:**
+>
+> 1. **`sudo apt install -y unzip curl wget`**<br>Install the helper tools. It asks for my Ubuntu password and the letters do not show while I type. That is normal.
+> 2. **`PV=$(curl -s https://checkpoint-api.hashicorp.com/v1/check/packer | grep -o '"current_version":"[^"]*"' | cut -d'"' -f4); echo $PV`**<br>Ask HashiCorp for the newest Packer version and keep it in the variable `PV`.
+> 3. **`wget -q https://releases.hashicorp.com/packer/${PV}/packer_${PV}_linux_amd64.zip -O /tmp/packer.zip`**<br>Download the Packer zip into `/tmp`.
+> 4. **`sudo unzip -o /tmp/packer.zip -d /usr/local/bin/`**<br>Unzip it into `/usr/local/bin`, a folder that is on the PATH, so I can type `packer` anywhere.
+> 5. **`packer version`**<br>Check it. My screen shows **Packer v1.16.1**.
+> 6. **`curl -s "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscliv2.zip`**<br>Download the AWS CLI v2 zip.
+> 7. **`unzip -q -o /tmp/awscliv2.zip -d /tmp`**<br>Unzip it.
+> 8. **`sudo /tmp/aws/install`**<br>Install it.
+> 9. **`aws --version`**<br>Check it. My screen shows **aws-cli/2.37.10**.
+>
+> **✅ What you should see:** The version lines for both tools. Also install the **HashiCorp HCL** extension in VS Code. It colours the Packer files and helps spot mistakes.
 
 <p align="center"><img src="docs/images/04-packer-version.jpg" alt="Packer v1.16.1 installed" width="820"><br><sub><i>Packer v1.16.1 installed</i></sub></p>
 
@@ -165,22 +195,23 @@ In VS Code I also installed the **HashiCorp HCL** extension. It colours `.pkr.hc
 
 <p align="center"><img src="docs/animations/05-iam-user.svg" alt="Animated flow: IAM user and keys" width="100%"></p>
 
-**Why:** Packer needs an AWS login. I made a separate user for it, `packer-user`, and did not use the root account.
-
-1. AWS Console → **IAM → Users → Create user** → name `packer-user` (no console access).
-2. **Attach policies directly** → **AdministratorAccess**.
-3. Open the user → **Create access key** → use case **Command Line Interface (CLI)**.
-4. In the terminal, set the keys for **this terminal only** (replace the placeholders with your own values):
-
-```bash
-export AWS_ACCESS_KEY_ID="<your-access-key-id>"
-export AWS_SECRET_ACCESS_KEY="<your-secret-access-key>"
-export AWS_DEFAULT_REGION="ap-south-1"
-
-aws sts get-caller-identity
-```
-
-The answer shows my user. Its `Arn` ends with `user/packer-user`. That means the login works.
+> ### 📝 Notes
+>
+> **🎯 Goal:** Create an AWS user for Packer, make an access key, and prove the login works.
+>
+> **💡 Purpose:** Packer must call AWS to start servers and make images. It needs its own login. I do not use the root account, so a mistake cannot harm the whole account, and I can delete this user when I finish.
+>
+> **⌨️ Commands, step by step:**
+>
+> 1. **`IAM → Users → Create user → packer-user`**<br>Make a user without console login. It is only for the command line.
+> 2. **`Attach policies directly → AdministratorAccess`**<br>Give it permissions. Full access is easy for a short lab. For real work, give only what Packer needs.
+> 3. **`Create access key → Command Line Interface (CLI)`**<br>AWS gives an Access key ID and a Secret key. The secret is shown only once.
+> 4. **`export AWS_ACCESS_KEY_ID="<your-access-key-id>"`**<br>Store the key ID in this terminal only.
+> 5. **`export AWS_SECRET_ACCESS_KEY="<your-secret-access-key>"`**<br>Store the secret in this terminal only. Never put it in a file or in Git.
+> 6. **`export AWS_DEFAULT_REGION="ap-south-1"`**<br>Use the Mumbai region by default.
+> 7. **`aws sts get-caller-identity`**<br>Ask AWS: who am I? STS is the AWS service that answers.
+>
+> **✅ What you should see:** JSON with `UserId`, `Account` and `Arn`. The `Arn` ends with `user/packer-user`. That means the login works. In my screenshots the account number and IDs are blurred. After closing the terminal, I must run the three `export` lines again.
 
 > 🔐 **Never put keys in GitHub, in the README or in a screenshot.** I set them with `export`, so they live only in that terminal. In my screenshots the account number and key IDs are blurred.
 >
@@ -232,7 +263,23 @@ Read this once. Every lab below follows the same path.
 
 <p align="center"><img src="docs/animations/07-lab1-flow.svg" alt="Animated flow: Lab 1" width="100%"></p>
 
-**Goal:** build a plain Ubuntu 22.04 AMI with the smallest template.
+> ### 📝 Notes
+>
+> **🎯 Goal:** Build the smallest possible Packer template and get one AMI.
+>
+> **💡 Purpose:** Start simple. One plugin, one source, one build. If this works, I know my keys, region and Packer are all fine. Later labs only add to it.
+>
+> **⌨️ Commands, step by step:**
+>
+> 1. **`mkdir packer_templates && cd packer_templates`**<br>Make the lab folder and go into it. The first run used the folder name `lab01`.
+> 2. **`nano aws-ubuntu.pkr.hcl (or VS Code)`**<br>Write the template. Packer reads files that end in `.pkr.hcl`.
+> 3. **`aws sts get-caller-identity`**<br>Check the AWS login before I build.
+> 4. **`packer init .`**<br>Download the Amazon plugin that the template asks for.
+> 5. **`packer fmt .`**<br>Tidy the spacing of the file. It prints the file name if it changed something.
+> 6. **`packer validate .`**<br>Check the template without building. Expected: **The configuration is valid.**
+> 7. **`packer build .`**<br>Build. It starts a temporary server, makes the AMI, then deletes the server. About 5 minutes.
+>
+> **✅ What you should see:** At the end of the build: `Build 'amazon-ebs.ubuntu' finished` and a line with the AMI ID. The AMI is in EC2 → AMIs (Mumbai). Then I clean up (deregister the AMI and delete its snapshot).
 
 The template has three parts. A **plugin** (Amazon), a **source** (which image to start from) and a **build** that uses the source.
 
@@ -280,17 +327,6 @@ crash.log
 .packer.d/
 ```
 
-Commands (run inside the lab folder):
-
-```bash
-packer init .
-packer fmt .
-packer validate .
-packer build .
-```
-
-`init` downloads the Amazon plugin. `fmt` tidies the file. `validate` checks it. `build` makes the AMI.
-
 **Result of the first run:** AMI `ami-013d16609bccb175a`, build time **5 min 8 s**, temporary server `i-0d83935752d58022b`. Commit `36d6b4e` was pushed (`bdb5683..36d6b4e`).
 
 <p align="center"><img src="docs/images/06-lab1-mkdir-ls.jpg" alt="Lab 1 folder and files" width="820"><br><sub><i>Lab 1 folder and files</i></sub></p>
@@ -317,6 +353,21 @@ packer build .
 ### Step 7 — Lab 1 again with the final names (9 Oct)
 
 I renamed the folder to `packer_templates` and the AMI name to `golden-ubuntu-aws-{{timestamp}}`, then ran it again and cleaned up.
+
+> ### 📝 Notes
+>
+> **🎯 Goal:** Run Lab 1 again with the final names.
+>
+> **💡 Purpose:** I renamed the folder to `packer_templates` and the AMI name to `golden-ubuntu-aws-{{timestamp}}` so the repo is tidy. The re-run proves the final code builds too.
+>
+> **⌨️ Commands, step by step:**
+>
+> 1. **`packer init . && packer fmt . && packer validate .`**<br>Plugin, tidy, check.
+> 2. **`packer build .`**<br>Build again. 5 min 28 s.
+> 3. **`Deregister AMI (delete snapshot ticked)`**<br>Clean up in the console.
+> 4. **`git add . && git commit -m "Lab 1: Use golden-ubuntu-aws as the AMI name" && git push`**<br>Save the change. Commit `e203bf6`.
+>
+> **✅ What you should see:** A new AMI, then a clean account, and 9 commits on GitHub.
 
 **Result:** AMI `ami-0a88248ca893d1b95`, build time **5 min 28 s**, temporary server `i-0bb8496098d8b4d6a`, snapshot `snap-084a84922ff308625`. Commit `e203bf6` — *Lab 1: Use golden-ubuntu-aws as the AMI name* (`b717ba4..e203bf6`). GitHub then showed 9 commits.
 
@@ -349,7 +400,20 @@ I renamed the folder to `packer_templates` and the AMI name to `golden-ubuntu-aw
 
 <p align="center"><img src="docs/animations/08-lab2-flow.svg" alt="Animated flow: Lab 2" width="100%"></p>
 
-**Goal:** install software, add tags and copy the AMI to a second region.
+> ### 📝 Notes
+>
+> **🎯 Goal:** Install nginx in the image, add tags, and copy the AMI to a second region.
+>
+> **💡 Purpose:** A golden image should come with the software it needs. Tags make the AMI easy to find and sort. A copy in Singapore gives a backup in another region.
+>
+> **⌨️ Commands, step by step:**
+>
+> 1. **`packer validate .`**<br>The first try failed with **Missing build block**. I added the `build { ... }` part, and it passed.
+> 2. **`cd packer_templates_lab2`**<br>Go to the lab 2 folder. My first try had a typo, `cd lab02`, which gave no such directory. I checked with `ls` and fixed it.
+> 3. **`packer init . && packer fmt . && packer validate .`**<br>Plugin, tidy, check.
+> 4. **`packer build .`**<br>Build. The shell provisioner runs `apt-get update`, `apt-get upgrade -y` and `apt-get install -y nginx` on the temporary server. About 10 to 12 minutes.
+>
+> **✅ What you should see:** nginx lines in the log, AMIs in Mumbai and in Singapore, and 5 tags on each AMI.
 
 Lab 2 adds these lines to the Lab 1 template:
 
@@ -416,6 +480,21 @@ Commit `ca74f4f` (`36d6b4e..ca74f4f`).
 
 ### Step 9 — Lab 2 again with the final names (9 Oct)
 
+> ### 📝 Notes
+>
+> **🎯 Goal:** Run Lab 2 again with the final names.
+>
+> **💡 Purpose:** Same as Step 8, with the final folder and AMI names, so the repo has the final code.
+>
+> **⌨️ Commands, step by step:**
+>
+> 1. **`packer init . && packer fmt . && packer validate .`**<br>Plugin, tidy, check.
+> 2. **`packer build .`**<br>Build. 12 min 10 s. Watch SSH connect, then `apt-get update`, `upgrade` and `nginx` in the log.
+> 3. **`Deregister both AMIs (delete snapshots ticked)`**<br>Clean up Mumbai and Singapore.
+> 4. **`git add . && git commit -m "Lab 2: Add multi-region AMI, tags and shell provisioner (nginx)" && git push`**<br>Save the change. Commit `b717ba4`.
+>
+> **✅ What you should see:** Two AMIs, then a clean account, and 8 commits on GitHub.
+
 **Result:** temporary server `i-09a258f3fb0d978ce`, build time **12 min 10 s**.
 
 | Region | AMI | Snapshot |
@@ -462,7 +541,21 @@ Commit `b717ba4` — *Lab 2: Add multi-region AMI, tags and shell provisioner (n
 
 <p align="center"><img src="docs/animations/09-lab3-manifest.svg" alt="Animated flow: Lab 3 manifest" width="100%"></p>
 
-**Goal:** make Packer write down the AMI IDs it created.
+> ### 📝 Notes
+>
+> **🎯 Goal:** Make Packer write down the AMI IDs it creates.
+>
+> **💡 Purpose:** Later steps (a test, a pipeline) need to know the new AMI ID. A manifest file gives it in one place. The AMI ID changes every build, so the file is generated and kept out of Git.
+>
+> **⌨️ Commands, step by step:**
+>
+> 1. **`post-processor "manifest" {}`**<br>One new block inside `build { ... }`. After the build, Packer saves the result in `packer-manifest.json`.
+> 2. **`packer init . && packer fmt . && packer validate .`**<br>Plugin, tidy, check.
+> 3. **`packer build .`**<br>Build. About 9 minutes because of the copy to Singapore.
+> 4. **`cat packer-manifest.json`**<br>Read the file. The `artifact_id` lists both regions, like `ap-south-1:ami-...,ap-southeast-1:ami-...`.
+> 5. **`git status`**<br>`packer-manifest.json` does not show up, because `.gitignore` hides it.
+>
+> **✅ What you should see:** A `packer-manifest.json` file with `build_time` and `artifact_id`, and a clean `git status`.
 
 Lab 3 is Lab 2 plus one block inside `build { ... }`:
 
@@ -523,7 +616,20 @@ Commit `826ceca` — *Lab 3: Add manifest post-processor* (1 file, 50 insertions
 
 <p align="center"><img src="docs/animations/10-variable-files.svg" alt="Animated flow: variables" width="100%"></p>
 
-**Why:** I do not want to copy the template for every environment. I keep **one** template and change only the inputs.
+> ### 📝 Notes
+>
+> **🎯 Goal:** Use one template for both Dev and QA.
+>
+> **💡 Purpose:** Copying the whole template for each environment makes mistakes. With variables, the code stays the same and only the inputs change.
+>
+> **⌨️ Commands, step by step:**
+>
+> 1. **`variables.pkr.hcl`**<br>Declares the 4 variables: `ami_name`, `instance_type`, `region`, `ssh_username`. Each has a type and a description.
+> 2. **`variables.pkrvars.hcl`**<br>Gives the Dev values.
+> 3. **`qavariables.pkrvars.hcl`**<br>Gives the QA values. Only the AMI name is different.
+> 4. **`var.ami_name, var.region ... (inside aws-ubuntu.pkr.hcl)`**<br>The template reads the values with `var.`.
+>
+> **✅ What you should see:** Four files in `ami-Creation/`. The later commands choose Dev or QA with `-var-file`.
 
 `variables.pkr.hcl` declares the 4 variables:
 
@@ -620,19 +726,25 @@ build {
 
 <p align="center"><img src="docs/animations/11-ssh-hardening.svg" alt="Animated flow: SSH hardening" width="100%"></p>
 
-**Why:** a golden image should be safe from the first boot. Two SSH settings matter most:
+> ### 📝 Notes
+>
+> **🎯 Goal:** Make the image safer before it is saved.
+>
+> **💡 Purpose:** If every server starts from this AMI, every server starts with the same safe SSH settings. No one has to remember to do it by hand.
+>
+> **⌨️ Commands, step by step:**
+>
+> 1. **`sudo sed -i 's/^#*PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config`**<br>`sed -i` edits the file in place. It finds the line `PermitRootLogin` (with or without a `#` in front) and sets it to `no`. Nobody can log in as root.
+> 2. **`sudo sed -i 's/^#*PasswordAuthentication.*/PasswordAuthentication no/' /etc/ssh/sshd_config`**<br>Same for `PasswordAuthentication`. Now only key login works, so password guessing does not work.
+> 3. **`sudo sshd -t`**<br>Test the config file. No output means no errors.
+> 4. **`sudo sshd -T | grep -E 'permitrootlogin|passwordauthentication'`**<br>Print the values SSH is really using. This is the proof in the log.
+>
+> **✅ What you should see:** In the build log: `permitrootlogin no` and `passwordauthentication no`.
 
 | Setting | Value | Why |
 |---|---|---|
 | `PermitRootLogin` | `no` | Nobody can log in directly as root |
 | `PasswordAuthentication` | `no` | Only key login works, so password guessing fails |
-
-The provisioner does it in four moves:
-
-1. `sed -i` changes the two lines in `/etc/ssh/sshd_config`.
-2. `sshd -t` tests the file. No output means no errors.
-3. `sshd -T | grep -E 'permitrootlogin|passwordauthentication'` prints the final values.
-4. The values appear in the build log. That is the proof.
 
 <p align="center"><img src="docs/images/12-dev-ssh-hardening-log.jpg" alt="Build log: permitrootlogin no, passwordauthentication no" width="820"><br><sub><i>Build log: permitrootlogin no, passwordauthentication no</i></sub></p>
 
@@ -641,15 +753,23 @@ The provisioner does it in four moves:
 
 <p align="center"><img src="docs/animations/12-dev-build.svg" alt="Animated flow: Dev build" width="100%"></p>
 
-```bash
-cd ami-Creation
-packer init .
-packer fmt .
-packer validate -var-file=variables.pkrvars.hcl .
-packer build -var-file=variables.pkrvars.hcl .
-```
+> ### 📝 Notes
+>
+> **🎯 Goal:** Build the Dev AMI with the final template.
+>
+> **💡 Purpose:** This is the real result of the project: a hardened Ubuntu image with nginx, built from code.
+>
+> **⌨️ Commands, step by step:**
+>
+> 1. **`cd ami-Creation`**<br>Go to the final project folder.
+> 2. **`packer init .`**<br>Get the plugin.
+> 3. **`packer fmt .`**<br>Tidy the files.
+> 4. **`packer validate -var-file=variables.pkrvars.hcl .`**<br>Check the template with the Dev values.
+> 5. **`packer build -var-file=variables.pkrvars.hcl .`**<br>Build the Dev AMI. About 4 minutes 34 seconds.
+>
+> **✅ What you should see:** A new AMI `dev-golden-packer-ubuntu-aws-...` in EC2 → AMIs, its 8 GiB snapshot, and the builder instance in the Terminated state.
 
-**Result:** builder `i-02b8fca9b80f9a76c`, AMI **`ami-0e2fce75b7a56781f`** named `dev-golden-packer-ubuntu-aws-1791501310`, build time **4 min 34 s**, snapshot `snap-0f73a400052ca9ff0` (8 GiB), tags `Name=GoldenUbuntuImage` and `Created-by=Packer`. Created 9 Oct 2026, about 04:47 IST.
+**Result:** builder `i-02b8fca9b80f9a76c`, AMI **`ami-0e2fce75b7a56781f`** named `dev-golden-packer-ubuntu-aws-1791501310`, build time **4 min 34 s**, snapshot `snap-0f73a400052ca9ff0` (8 GiB), tags `Name=GoldenUbuntuImage` and `Created-by=Packer`. Created 9 Oct 2026.
 
 <p align="center"><img src="docs/images/12-dev-build-start.jpg" alt="Dev build starts" width="820"><br><sub><i>Dev build starts</i></sub></p>
 
@@ -680,17 +800,21 @@ packer build -var-file=variables.pkrvars.hcl .
 
 <p align="center"><img src="docs/animations/13-test-server.svg" alt="Animated flow: test server" width="100%"></p>
 
-**Why:** a log is not enough. I launched a real server from the AMI and checked it myself.
-
-1. EC2 → **AMIs** → select the Dev AMI → **Launch instance from AMI**.
-2. Type `t3.micro`, allow SSH from my IP, launch. Wait for **3/3 checks passed**.
-3. **Connect → EC2 Instance Connect** (a terminal in the browser).
-4. Run:
-
-```bash
-sudo sshd -T | grep -E 'permitrootlogin|passwordauthentication'
-nginx -v
-```
+> ### 📝 Notes
+>
+> **🎯 Goal:** Launch a real server from the Dev AMI and check it.
+>
+> **💡 Purpose:** A build log says what Packer did. A running server proves what is really inside the AMI.
+>
+> **⌨️ Commands, step by step:**
+>
+> 1. **`EC2 → AMIs → select Dev AMI → Launch instance from AMI`**<br>Start a server from my image. I used `t3.micro` and allowed SSH from my IP only.
+> 2. **`Wait for 3/3 checks passed`**<br>The server is ready.
+> 3. **`Connect → EC2 Instance Connect`**<br>Opens a terminal in the browser.
+> 4. **`sudo sshd -T | grep -E 'permitrootlogin|passwordauthentication'`**<br>Show the SSH settings.
+> 5. **`nginx -v`**<br>Show the nginx version.
+>
+> **✅ What you should see:** `permitrootlogin no`, `passwordauthentication no` and `nginx/1.18.0`. Both are already in the image.
 
 **Result:** server `i-016de90af690caa44`, Ubuntu 22.04.5 LTS, `permitrootlogin no`, `passwordauthentication no`, `nginx/1.18.0`. The hardening and nginx are **inside the AMI**.
 
@@ -709,10 +833,18 @@ nginx -v
 
 <p align="center"><img src="docs/animations/14-qa-build.svg" alt="Animated flow: QA build" width="100%"></p>
 
-```bash
-packer validate -var-file=qavariables.pkrvars.hcl .
-packer build -var-file=qavariables.pkrvars.hcl .
-```
+> ### 📝 Notes
+>
+> **🎯 Goal:** Build the QA AMI with the same template.
+>
+> **💡 Purpose:** This shows the value of variable files: a second environment with no copy of the code.
+>
+> **⌨️ Commands, step by step:**
+>
+> 1. **`packer validate -var-file=qavariables.pkrvars.hcl .`**<br>Check the template with the QA values.
+> 2. **`packer build -var-file=qavariables.pkrvars.hcl .`**<br>Build the QA AMI. About 4 minutes 39 seconds.
+>
+> **✅ What you should see:** A `qa-golden-packer-ubuntu-aws-...` AMI, the hardening lines in the log again, and a manifest that lists both the Dev and the QA builds.
 
 Same template, other variable file. **Result:** builder `i-07aafce99b51b4421`, AMI **`ami-03d760f4927a1826a`** named `qa-golden-packer-ubuntu-aws-1791505229`, build time **4 min 39 s**, snapshot `snap-0d6593fa2cbc929d3`. The manifest now shows both builds, Dev and QA.
 
@@ -739,10 +871,20 @@ Same template, other variable file. **Result:** builder `i-07aafce99b51b4421`, A
 
 <p align="center"><img src="docs/animations/15-cleanup.svg" alt="Animated flow: clean up" width="100%"></p>
 
-**Why:** AMIs, snapshots and servers can cost money. Remove what you do not need.
+> ### 📝 Notes
+>
+> **🎯 Goal:** Remove everything that costs money.
+>
+> **💡 Purpose:** AMIs, snapshots and running servers can be charged. A lab should end with a clean account.
+>
+> **⌨️ Commands, step by step:**
+>
+> 1. **`EC2 → AMIs → Actions → Deregister AMI`**<br>Remove the AMI. Keep **Delete associated snapshots** ticked, so the snapshot goes too.
+> 2. **`EC2 → Instances`**<br>Check that the builders and the test server show **Terminated**.
+>
+> **✅ What you should see:** No AMIs and no snapshots in the list, and all instances Terminated.
 
-1. EC2 → **AMIs** → select the AMI → **Actions → Deregister AMI** → keep **Delete associated snapshots** ticked.
-2. EC2 → **Instances** → confirm the builders and the test server are **Terminated** (instances `i-025d510a04dfd2578`, `i-016de90af690caa44`, `i-07aafce99b51b4421`).
+Instances now Terminated: `i-025d510a04dfd2578`, `i-016de90af690caa44`, `i-07aafce99b51b4421`.
 
 <p align="center"><img src="docs/images/13-dev-ami-deregister.jpg" alt="Deregister the Dev AMI with its snapshot" width="820"><br><sub><i>Deregister the Dev AMI with its snapshot</i></sub></p>
 
@@ -755,15 +897,20 @@ Same template, other variable file. **Result:** builder `i-07aafce99b51b4421`, A
 
 <p align="center"><img src="docs/animations/16-push-github.svg" alt="Animated flow: push to GitHub" width="100%"></p>
 
-```bash
-git status
-git add ami-Creation
-git status
-git commit -m "Final project: Golden AMI pipeline with dev/qa variables and SSH hardening"
-git push
-```
-
-`git status` shows only `ami-Creation/` as new. No `.pem` and no `packer-manifest.json` appear, because `.gitignore` hides them.
+> ### 📝 Notes
+>
+> **🎯 Goal:** Save the final project on GitHub without keys or build files.
+>
+> **💡 Purpose:** GitHub is public. Only code should go there. The `.gitignore` file protects me from pushing keys or the manifest by mistake.
+>
+> **⌨️ Commands, step by step:**
+>
+> 1. **`git status`**<br>Show what changed. Only `ami-Creation/` is new.
+> 2. **`git add ami-Creation`**<br>Pick the 4 project files for the next commit.
+> 3. **`git commit -m "Final project: Golden AMI pipeline with dev/qa variables and SSH hardening"`**<br>Save the snapshot. Commit `8470800`.
+> 4. **`git push`**<br>Upload. Output: `826ceca..8470800`.
+>
+> **✅ What you should see:** 4 files, 75 insertions, and no `.pem` or `packer-manifest.json` in the list.
 
 Commit **`8470800`** — 4 files, 75 insertions. Push: `826ceca..8470800  main -> main`.
 
@@ -777,6 +924,21 @@ Commit **`8470800`** — 4 files, 75 insertions. Push: `826ceca..8470800  main -
 ### Step 18 — Track the work in Jira
 
 <p align="center"><img src="docs/animations/17-jira.svg" alt="Animated flow: Jira" width="100%"></p>
+
+> ### 📝 Notes
+>
+> **🎯 Goal:** Keep a record of the work in Jira.
+>
+> **💡 Purpose:** Jira shows what is planned, in progress and done. It is also how a team reads the progress without asking me.
+>
+> **⌨️ Commands, step by step:**
+>
+> 1. **`Create Epic MDP-9`**<br>One epic for the whole project, with the label `Golden-Ami`.
+> 2. **`Add 12 child tasks`**<br>One task for each part of the work.
+> 3. **`Comment on each task, then move it to Done`**<br>The comment says what I did and what the result was.
+> 4. **`Leave MDP-25 in To Do`**<br>It is the next task: a GitHub Actions pipeline.
+>
+> **✅ What you should see:** The epic at 91 % Done, 11 tasks Done and MDP-25 To Do.
 
 I used Jira to plan and report each part. Epic **MDP-9** *Golden AMI pipeline with HashiCorp Packer* (label `Golden-Ami`) has 12 child tasks. For every task I wrote a comment: what I did, the result, the date. I moved 11 to **Done**. The epic shows **91 % Done**.
 
@@ -851,13 +1013,8 @@ packer build -var-file=qavariables.pkrvars.hcl .   # QA
 
 > 💸 A build creates a temporary server and an AMI with a snapshot. Clean up when you finish (Step 16).
 
-## 🙏 Credit
-
-Learned in a hands-on DevOps training course. The practice labs are based on public HashiCorp Packer tutorials. The implementation and changes in this repo are my own. The README layout follows the style of [NotHarshhaa/DevOps-Projects](https://github.com/NotHarshhaa/DevOps-Projects).
-
 ## 👩‍💻 Author
 
-**Jhansi Bukke** — DevOps / SRE, Hyderabad, India
-GitHub: [@Jhansi-112](https://github.com/Jhansi-112)
+**Jhansi Bukke**
 
-⭐ If this helped you, give the repo a star.
+Repo: https://github.com/Jhansi-112/golden-ami-pipeline-packer
